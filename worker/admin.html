@@ -95,6 +95,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
       <div style="flex:1;min-width:200px"><h2 style="margin:0">Catalogue</h2></div>
       <input id="q" type="search" placeholder="search name, project or hash" style="min-width:240px">
       <select id="pf"><option value="">all projects</option></select>
+      <button id="exp">Export JSON</button>
       <span class="mono" id="count"></span>
     </div>
     <table>
@@ -233,6 +234,20 @@ $('#mok').onclick=async()=>{
   const d=await r.json();
   toast(r.ok&&d.deleted ? 'Deleted' : ('Delete failed: '+(d.error||'nothing removed')));
   await load();
+};
+
+$('#exp').onclick = () => {
+  const map = {};
+  IMAGES.forEach((i) => {
+    map[i.name || i.hash] = { url: i.url, thumb: i.thumb || null, hash: i.hash, project: i.project, route: i.route, bytes: i.bytes, ts: i.ts };
+  });
+  const blob = new Blob([JSON.stringify(map, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'image-hub-map-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Exported ' + Object.keys(map).length + ' entries');
 };
 
 $('#q').addEventListener('input',render);
