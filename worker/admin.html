@@ -5,256 +5,270 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>image-hub</title>
 <style>
-  :root{
-    --bg:#0e1013; --panel:#16191e; --panel2:#1d2128; --line:#272c34;
-    --text:#e7e9ee; --dim:#9aa3b0; --accent:#4ade80; --warn:#fbbf24; --bad:#f87171;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  a{color:var(--accent);text-decoration:none}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)}
-  header h1{font-size:16px;margin:0;letter-spacing:.3px;font-weight:600}
-  header .meta{color:var(--dim);font-size:12px}
-  main{max-width:1180px;margin:0 auto;padding:24px}
-  .drop{border:1.5px dashed #333a45;border-radius:14px;padding:34px 20px;text-align:center;background:var(--panel);cursor:pointer;transition:.15s}
-  .drop.hot{border-color:var(--accent);background:#141a17}
-  .drop strong{display:block;font-size:15px;margin-bottom:6px}
-  .drop span{color:var(--dim);font-size:13px}
-  .queue{margin-top:14px;display:flex;flex-direction:column;gap:6px}
-  .row{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
-  .row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .row .st{color:var(--dim);font-variant-numeric:tabular-nums}
-  .row.ok .st{color:var(--accent)} .row.err .st{color:var(--bad)} .row.dup .st{color:var(--warn)}
-  section{margin-top:28px}
-  .bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-  .bar h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:0;font-weight:600}
-  input[type=search]{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px;font-size:13px;min-width:220px;outline:none}
-  input[type=search]:focus{border-color:#3a4250}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
-  .stat .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
-  .stat .v{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .thumb{aspect-ratio:1/1;background:#0b0d10 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="8" height="8" fill="%23181c22"/><rect x="8" y="8" width="8" height="8" fill="%23181c22"/></svg>') repeat;background-size:16px 16px;display:block}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px}
-  .card .t{font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .card .h{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--dim)}
-  .btns{display:flex;gap:6px;flex-wrap:wrap}
-  button{font:inherit;font-size:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer}
-  button:hover{border-color:#3d4655;background:#222832}
-  button.primary{background:var(--accent);color:#08120c;border-color:var(--accent);font-weight:600}
-  .empty{color:var(--dim);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}
-  .note{color:var(--dim);font-size:12px;margin-top:10px}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1f2a24;border:1px solid #2f4a3a;color:#c9f5d9;padding:9px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;font-size:13px}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+:root{--bg:#0e1013;--panel:#16191e;--panel2:#1d2128;--line:#272c34;--text:#e7e9ee;--dim:#9aa3b0;--accent:#4ade80;--warn:#fbbf24;--bad:#f87171;--blue:#7dd3fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,16,19,.94);backdrop-filter:blur(8px);z-index:5}
+header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.3px}
+header .meta{color:var(--dim);font-size:12px}
+main{max-width:1200px;margin:0 auto;padding:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+input,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px;outline:none}
+input:focus,select:focus{border-color:#3a4250}
+.drop{margin-top:14px;border:1.5px dashed #333a45;border-radius:12px;padding:26px 18px;text-align:center;cursor:pointer;transition:.15s}
+.drop.hot{border-color:var(--accent);background:#141a17}
+.drop strong{display:block;margin-bottom:5px}
+.drop span{color:var(--dim);font-size:12.5px}
+.queue{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.q{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13px;background:var(--panel)}
+.q .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q .st{color:var(--dim)}.q.ok .st{color:var(--accent)}.q.err .st{color:var(--bad)}.q.dup .st{color:var(--warn)}
+section{margin-top:26px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:0 0 12px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.stat .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:600;padding:0 10px 9px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #1c2027;vertical-align:middle}
+tr:hover td{background:#12151a}
+.thumb{width:44px;height:44px;border-radius:7px;object-fit:cover;background:#0b0d10;display:block}
+.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.badge.pub{color:#9ae6b4;border-color:#2c4a37}
+.badge.rel{color:var(--warn);border-color:#4a3d22}
+.badge.priv{color:var(--blue);border-color:#26414d}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--dim)}
+button{font:inherit;font-size:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#3d4655;background:#222832}
+button.p{background:var(--accent);color:#08120c;border-color:var(--accent);font-weight:600}
+button.d{color:var(--bad)}
+.empty{color:var(--dim);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#1f2a24;border:1px solid #2f4a3a;color:#c9f5d9;padding:9px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;font-size:13px;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(5,7,9,.72);display:none;place-items:center;z-index:30;padding:20px}
+.modal.show{display:grid}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:420px;width:100%}
+.modal h3{margin:0 0 8px;font-size:15px}
+.modal p{color:var(--dim);font-size:13px;margin:0 0 14px}
+.note{color:var(--dim);font-size:12px;margin-top:12px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
 </style>
 </head>
 <body>
 <header>
   <h1>image-hub</h1>
-  <div class="meta" id="repoMeta">content-hashed WebP &middot; GitHub + jsDelivr &middot; Cloudflare Worker</div>
+  <div class="meta" id="hdr">public images go straight to cdn.jsdelivr.net · this Worker only runs the admin</div>
 </header>
 <main>
-  <div class="drop" id="drop">
-    <strong>Drop images here, or click to choose</strong>
-    <span>Several at once is fine. Each image is renamed by its content hash and gets 1600 / 800 / 400&nbsp;px WebP versions.</span>
-    <input type="file" id="file" accept="image/*" multiple hidden>
+  <div class="panel">
+    <div class="row">
+      <div style="flex:1;min-width:160px">
+        <label for="project">Project</label>
+        <input id="project" list="projects" placeholder="fares" value="">
+        <datalist id="projects"></datalist>
+      </div>
+      <div>
+        <label for="vis">Visibility</label>
+        <select id="vis"><option value="public">public (jsDelivr)</option><option value="private">private (signed links)</option></select>
+      </div>
+    </div>
+    <div class="drop" id="drop">
+      <strong>Drop images here, or click to choose</strong>
+      <span>Several at once. WebP at 1600 / 800 / 400 px, named by content hash. Over 20 MB goes to GitHub Releases instead.</span>
+      <input type="file" id="file" multiple hidden>
+    </div>
+    <div class="queue" id="queue"></div>
   </div>
-  <div class="queue" id="queue"></div>
 
   <section>
-    <div class="bar">
-      <h2>Requests</h2>
-      <span class="meta" id="statsNote" style="color:var(--dim);font-size:12px"></span>
-    </div>
+    <h2>Requests</h2>
     <div class="stats" id="stats"></div>
+    <div class="note" id="statsNote"></div>
   </section>
 
   <section>
-    <div class="bar">
-      <h2>Uploaded</h2>
-      <input type="search" id="q" placeholder="filter by name or hash">
-      <span class="meta" id="count" style="color:var(--dim);font-size:12px"></span>
+    <div class="row" style="margin-bottom:12px">
+      <div style="flex:1;min-width:200px"><h2 style="margin:0">Catalogue</h2></div>
+      <input id="q" type="search" placeholder="search name, project or hash" style="min-width:240px">
+      <select id="pf"><option value="">all projects</option></select>
+      <span class="mono" id="count"></span>
     </div>
-    <div class="grid" id="grid"></div>
+    <table>
+      <thead><tr><th></th><th>Name</th><th>Project</th><th>Route</th><th>Size</th><th>Added</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
     <div class="empty" id="empty" hidden>Nothing uploaded yet.</div>
-    <div class="note">Every URL is permanent: a changed picture gets a new hash, so a new URL, and the old one keeps working. Point a project at <code>/i/&lt;hash&gt;.webp</code>.</div>
+    <div class="note">Public URLs are permanent and served by jsDelivr, not by this Worker. Private files only load with a signed link that expires.</div>
   </section>
 </main>
+
+<div class="modal" id="modal"><div class="box">
+  <h3>Delete this asset?</h3>
+  <p id="mtext"></p>
+  <div class="row" style="justify-content:flex-end">
+    <button id="mcancel">Cancel</button>
+    <button class="d" id="mok">Delete permanently</button>
+  </div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const $ = (s) => document.querySelector(s);
 let IMAGES = [];
+let pending = null;
 
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1600);
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1700); }
+async function copy(v){ try{ await navigator.clipboard.writeText(v); toast('Copied'); }catch(e){ toast('Copy failed'); } }
+function fmt(n){ if(!n) return '0 B'; if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(0)+' KB'; return (n/1048576).toFixed(1)+' MB'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function encode(bmp, max, q){
+  const sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width*sc)), h = Math.max(1, Math.round(bmp.height*sc));
+  const c = document.createElement('canvas'); c.width=w; c.height=h;
+  const x = c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(bmp,0,0,w,h);
+  return new Promise((r)=>c.toBlob(r,'image/webp',q));
 }
 
-async function copy(text){
-  try { await navigator.clipboard.writeText(text); toast('Copied'); }
-  catch(e){ toast('Copy failed: ' + e.message); }
+function qrow(name){
+  const el=document.createElement('div'); el.className='q';
+  el.innerHTML='<span class="nm"></span><span class="st">queued</span>';
+  el.querySelector('.nm').textContent=name; $('#queue').appendChild(el); return el;
 }
 
-function fmtBytes(n){
-  if (!n) return '0 B';
-  if (n < 1024) return n + ' B';
-  if (n < 1024*1024) return (n/1024).toFixed(0) + ' KB';
-  return (n/1024/1024).toFixed(1) + ' MB';
+async function one(file){
+  const project = ($('#project').value||'').trim().toLowerCase();
+  const vis = $('#vis').value;
+  if(!/^[a-z0-9][a-z0-9-]{0,30}$/.test(project)){ toast('Set a project first (a-z, 0-9, dashes)'); $('#project').focus(); return null; }
+  const el=qrow(file.name); const st=el.querySelector('.st');
+  try{
+    const fd=new FormData();
+    fd.append('orig',file,file.name); fd.append('project',project); fd.append('visibility',vis); fd.append('name',file.name);
+    const isImage = file.type.startsWith('image/');
+    if(isImage && file.size <= 20*1024*1024){
+      st.textContent='encoding';
+      const bmp = await createImageBitmap(file);
+      const [full,v800,v400] = await Promise.all([encode(bmp,1600,.84),encode(bmp,800,.82),encode(bmp,400,.82)]);
+      if(full){ fd.append('full',full,'full.webp'); fd.append('v800',v800,'800.webp'); fd.append('v400',v400,'400.webp'); fd.append('w',bmp.width); fd.append('h',bmp.height); }
+    }
+    st.textContent='uploading';
+    const r=await fetch('/api/upload',{method:'POST',body:fd});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||('HTTP '+r.status));
+    el.classList.add(d.existed?'dup':'ok');
+    st.textContent = d.existed ? 'already there' : (d.route==='release' ? 'release asset' : 'done');
+    return d;
+  }catch(e){ el.classList.add('err'); st.textContent=e.message; return null; }
 }
 
-function encode(bitmap, max, quality){
-  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
-  const w = Math.max(1, Math.round(bitmap.width * scale));
-  const h = Math.max(1, Math.round(bitmap.height * scale));
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const ctx = c.getContext('2d');
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(bitmap, 0, 0, w, h);
-  return new Promise((resolve) => c.toBlob((b) => resolve(b), 'image/webp', quality));
+async function uploadFiles(list){
+  const files=[...list];
+  if(!files.length) return;
+  for(const f of files) await one(f);
+  await load();
 }
 
-function row(name){
-  const el = document.createElement('div');
-  el.className = 'row';
-  el.innerHTML = '<span class="nm"></span><span class="st">queued</span>';
-  el.querySelector('.nm').textContent = name;
-  $('#queue').appendChild(el);
-  return el;
-}
+$('#drop').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',(e)=>{uploadFiles(e.target.files); e.target.value='';});
+['dragenter','dragover'].forEach((ev)=>$('#drop').addEventListener(ev,(e)=>{e.preventDefault();$('#drop').classList.add('hot');}));
+['dragleave','drop'].forEach((ev)=>$('#drop').addEventListener(ev,(e)=>{e.preventDefault();$('#drop').classList.remove('hot');}));
+$('#drop').addEventListener('drop',(e)=>uploadFiles(e.dataTransfer.files));
+window.addEventListener('paste',(e)=>{ if(e.clipboardData&&e.clipboardData.files.length) uploadFiles(e.clipboardData.files); });
 
-async function uploadOne(file){
-  const el = row(file.name);
-  const st = el.querySelector('.st');
-  try {
-    st.textContent = 'reading';
-    const bitmap = await createImageBitmap(file);
-    st.textContent = 'encoding';
-    const [full, v800, v400] = await Promise.all([
-      encode(bitmap, 1600, 0.84),
-      encode(bitmap, 800, 0.82),
-      encode(bitmap, 400, 0.82)
-    ]);
-    if (!full) throw new Error('this browser cannot encode WebP');
-    const fd = new FormData();
-    fd.append('orig', file, file.name);
-    fd.append('full', full, 'full.webp');
-    fd.append('v800', v800, '800.webp');
-    fd.append('v400', v400, '400.webp');
-    fd.append('name', file.name);
-    fd.append('w', String(bitmap.width));
-    fd.append('h', String(bitmap.height));
-    st.textContent = 'uploading';
-    const res = await fetch('/api/upload', { method: 'POST', body: fd });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-    el.classList.add(data.existed ? 'dup' : 'ok');
-    st.textContent = data.existed ? 'already there' : 'done';
-    return data;
-  } catch (e) {
-    el.classList.add('err');
-    st.textContent = e.message;
-    return null;
-  }
-}
-
-async function uploadFiles(files){
-  const list = [...files].filter((f) => f.type.startsWith('image/'));
-  if (!list.length) return;
-  let last = null;
-  for (const f of list) last = (await uploadOne(f)) || last;
-  await loadList();
-  if (list.length === 1 && last) toast('Uploaded');
-  else toast(list.length + ' files handled');
-}
-
-$('#drop').addEventListener('click', () => $('#file').click());
-$('#file').addEventListener('change', (e) => uploadFiles(e.target.files));
-['dragenter','dragover'].forEach((ev) => $('#drop').addEventListener(ev, (e) => { e.preventDefault(); $('#drop').classList.add('hot'); }));
-['dragleave','drop'].forEach((ev) => $('#drop').addEventListener(ev, (e) => { e.preventDefault(); $('#drop').classList.remove('hot'); }));
-$('#drop').addEventListener('drop', (e) => uploadFiles(e.dataTransfer.files));
-window.addEventListener('paste', (e) => { if (e.clipboardData && e.clipboardData.files.length) uploadFiles(e.clipboardData.files); });
-
-function card(img){
-  const el = document.createElement('div');
-  el.className = 'card';
-  const thumb = document.createElement('a');
-  thumb.className = 'thumb'; thumb.href = img.full || '#'; thumb.target = '_blank'; thumb.rel = 'noopener';
-  const i = document.createElement('img');
-  i.loading = 'lazy'; i.src = img.w400 || img.full || '';
-  thumb.appendChild(i);
-  const body = document.createElement('div');
-  body.className = 'body';
-  const t = document.createElement('div'); t.className = 't'; t.textContent = img.name || '(no name)'; t.title = img.name || '';
-  const h = document.createElement('div'); h.className = 'h'; h.textContent = img.hash + '  ·  ' + fmtBytes(img.bytes);
-  const btns = document.createElement('div'); btns.className = 'btns';
-  const mk = (label, value, primary) => {
-    const b = document.createElement('button');
-    b.textContent = label; if (primary) b.className = 'primary';
-    b.addEventListener('click', () => copy(value));
-    return b;
-  };
-  if (img.full) btns.appendChild(mk('Copy URL', img.full, true));
-  if (img.w400) btns.appendChild(mk('400', img.w400));
-  if (img.w800) btns.appendChild(mk('800', img.w800));
-  btns.appendChild(mk('HTML', '<img src="' + (img.full || '') + '" srcset="' + (img.w400 || '') + ' 400w, ' + (img.w800 || '') + ' 800w, ' + (img.full || '') + ' 1600w" sizes="(max-width:600px) 400px, 800px" alt="" loading="lazy">'));
-  body.append(t, h, btns);
-  el.append(thumb, body);
-  return el;
+function badge(img){
+  if(img.route==='release') return '<span class="badge rel">release</span>';
+  if(img.private) return '<span class="badge priv">private</span>';
+  return '<span class="badge pub">jsdelivr</span>';
 }
 
 function render(){
-  const q = $('#q').value.trim().toLowerCase();
-  const list = IMAGES.filter((i) => !q || (i.name || '').toLowerCase().includes(q) || i.hash.includes(q));
-  const grid = $('#grid');
-  grid.textContent = '';
-  list.forEach((i) => grid.appendChild(card(i)));
-  $('#empty').hidden = IMAGES.length > 0;
-  $('#count').textContent = list.length + ' of ' + IMAGES.length + ' images';
+  const q=($('#q').value||'').trim().toLowerCase();
+  const pf=$('#pf').value;
+  const list=IMAGES.filter((i)=> (!pf||i.project===pf) && (!q || (i.name||'').toLowerCase().includes(q) || i.hash.includes(q) || i.project.includes(q)));
+  const tb=$('#rows'); tb.textContent='';
+  list.forEach((img)=>{
+    const tr=document.createElement('tr');
+    const src = img.private ? '' : (img.thumb||img.url||'');
+    tr.innerHTML='<td>'+ (src? '<img class="thumb" loading="lazy" src="'+esc(src)+'" alt="" onerror="this.onerror=null;this.src=this.src.replace(&quot;cdn.jsdelivr.net/gh/&quot;,&quot;raw.githubusercontent.com/&quot;).replace(&quot;@main/&quot;,&quot;/main/&quot;)">':'<div class="thumb"></div>') +'</td>'+
+      '<td><div>'+esc(img.name||'(no name)')+'</div><div class="mono">'+esc(img.hash)+'</div></td>'+
+      '<td>'+esc(img.project)+'</td>'+
+      '<td>'+badge(img)+'</td>'+
+      '<td class="mono">'+fmt(img.bytes)+'</td>'+
+      '<td class="mono">'+(img.ts? esc(img.ts.slice(0,10)) : '—')+'</td>'+
+      '<td style="text-align:right;white-space:nowrap"></td>';
+    const cell=tr.lastElementChild;
+    const mk=(label,cls,fn)=>{ const b=document.createElement('button'); b.textContent=label; if(cls)b.className=cls; b.onclick=fn; cell.appendChild(b); cell.appendChild(document.createTextNode(' ')); return b; };
+    if(img.private){
+      mk('Signed link','p',async()=>{
+        const r=await fetch('/api/sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({project:img.project,hash:img.hash,ttl:86400})});
+        const d=await r.json();
+        if(!r.ok){ toast(d.error||'sign failed'); return; }
+        await copy(d.url); toast('Signed link copied (24h)');
+      });
+    } else {
+      mk('Copy URL','p',()=>copy(img.url));
+      if(img.thumb) mk('Thumb',null,()=>copy(img.thumb));
+    }
+    mk('Delete','d',()=>askDelete(img));
+    tb.appendChild(tr);
+  });
+  $('#empty').hidden = IMAGES.length>0;
+  $('#count').textContent = list.length+' of '+IMAGES.length;
 }
 
-$('#q').addEventListener('input', render);
+function askDelete(img){
+  pending=img;
+  $('#mtext').textContent = (img.name||img.hash)+' in '+img.project+' will be removed from the repo. Public URLs already in the wild stop working. This cannot be undone from here.';
+  $('#modal').classList.add('show');
+}
+$('#mcancel').onclick=()=>{ $('#modal').classList.remove('show'); pending=null; };
+$('#mok').onclick=async()=>{
+  if(!pending) return;
+  const img=pending; pending=null; $('#modal').classList.remove('show');
+  const r=await fetch('/api/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({project:img.project,hash:img.hash,private:img.private,confirm:img.hash})});
+  const d=await r.json();
+  toast(r.ok&&d.deleted ? 'Deleted' : ('Delete failed: '+(d.error||'nothing removed')));
+  await load();
+};
 
-async function loadList(){
-  const res = await fetch('/api/list');
-  const data = await res.json();
-  if (!res.ok) { toast('List failed: ' + (data.error || res.status)); return; }
-  IMAGES = data.images || [];
+$('#q').addEventListener('input',render);
+$('#pf').addEventListener('change',render);
+
+async function load(){
+  const r=await fetch('/api/list'); const d=await r.json();
+  if(!r.ok){ toast('Catalogue failed: '+(d.error||r.status)); return; }
+  IMAGES=d.images||[];
+  const dl=$('#projects'); dl.textContent='';
+  const pf=$('#pf'); const cur=pf.value; pf.textContent='';
+  const all=document.createElement('option'); all.value=''; all.textContent='all projects'; pf.appendChild(all);
+  (d.projects||[]).forEach((p)=>{
+    const o=document.createElement('option'); o.value=p.project; o.textContent=p.project; dl.appendChild(o);
+    const o2=document.createElement('option'); o2.value=p.project; o2.textContent=p.project; pf.appendChild(o2);
+  });
+  pf.value=cur;
+  if(!$('#project').value && d.projects && d.projects.length) $('#project').value=d.projects[0].project;
+  $('#hdr').textContent = IMAGES.length+' assets across '+((d.projects||[]).length)+' projects · public images load from cdn.jsdelivr.net';
   render();
 }
 
 async function loadStats(){
-  const res = await fetch('/api/stats');
-  const data = await res.json();
-  const el = $('#stats');
-  el.textContent = '';
-  if (!data.available) {
-    $('#statsNote').textContent = data.reason || 'unavailable';
-    return;
-  }
-  const cells = [
-    ['requests · 24h', data.last24h.requests],
-    ['requests · 7d', data.last7d.requests],
-    ['errors · 7d', data.last7d.errors],
-    ['subrequests · 7d', data.last7d.subrequests]
-  ];
-  cells.forEach(([k, v]) => {
-    const d = document.createElement('div'); d.className = 'stat';
-    d.innerHTML = '<div class="k"></div><div class="v"></div>';
-    d.querySelector('.k').textContent = k;
-    d.querySelector('.v').textContent = Number(v).toLocaleString();
-    el.appendChild(d);
+  const r=await fetch('/api/stats'); const d=await r.json();
+  const el=$('#stats'); el.textContent='';
+  if(!d.available){ $('#statsNote').textContent=d.reason||'unavailable'; return; }
+  [['requests · 24h',d.last24h.requests],['requests · 7d',d.last7d.requests],['errors · 7d',d.last7d.errors]].forEach(([k,v])=>{
+    const c=document.createElement('div'); c.className='stat';
+    c.innerHTML='<div class="k"></div><div class="v"></div>';
+    c.querySelector('.k').textContent=k; c.querySelector('.v').textContent=Number(v).toLocaleString();
+    el.appendChild(c);
   });
-  $('#statsNote').textContent = data.source || '';
+  $('#statsNote').textContent=d.source||'';
 }
 
-loadList();
-loadStats();
+load(); loadStats();
 </script>
 </body>
 </html>
