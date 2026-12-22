@@ -72,6 +72,8 @@ Migration when it does: upload new images into `img-<project>-2` (a second proje
 
 ## Switching a site to it
 
+The step-by-step version, including how to move an existing set of images in without breaking live URLs, is in [SWITCHING.md](SWITCHING.md).
+
 1. Upload the images under a project name.
 2. Copy the URLs from the catalogue. In a grid use the 400 for the card and `srcset` 400/800/1600 for the hero.
 3. Replace the old image host in the site's data. No SDK, no key, no signed URL — it is a plain `<img src>`.
